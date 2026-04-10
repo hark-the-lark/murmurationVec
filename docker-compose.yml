@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  corpus_service:
+    build: ./corpus_service
+    ports:
+      - "8000:8000"
+    volumes:
+      - corpus_data:/data
+    environment:
+      - PYTHONPATH=/app
+
+  vector_service:
+    build: ./vector_service
+    ports:
+      - "8001:8001"
+    volumes:
+      - corpus_data:/data
+    environment:
+      - PYTHONPATH=/app
+      - CORPUS_GENERATED_DIR=/data/generated
+      - VECTOR_STORE_DIR=/data/vectors
+
+volumes:
+  corpus_data:
