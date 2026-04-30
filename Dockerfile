@@ -29,4 +29,4 @@ ENV VECTOR_STORE_DIR=/data/vectors
 EXPOSE 8001
 
 # Run FastAPI (adjust if using different entrypoint)
-CMD ["uvicorn", "service.main:app", "--host", "0.0.0.0", "--port", "8001"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001"]

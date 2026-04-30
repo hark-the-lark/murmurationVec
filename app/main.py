@@ -7,9 +7,9 @@ from datetime import datetime
 from typing import List
 
 from .logging import setup_logging
-from .models import VectorizerRequest, VectorizationMetadata
-from .services.vector_service import build_vectors, compute_vector_id
-from .services.utils import load_corpus_by_id
+from .models import VectorizationRequest, VectorizationMetadata
+from .services.vector_service import build_vectors
+from .services.utils import load_corpus_by_id, compute_vector_id
 
 setup_logging()
 logger = logging.getLogger("vectorizations")
@@ -79,7 +79,7 @@ def load_vectors(vector_id: str):
 # ---------- BUILD VECTORS ----------
 
 @app.post("/vectors/build")
-def build_vectorizer(request: VectorizerRequest):
+def build_vectorizer(request: VectorizationRequest):
 
     logger.info("Vectorization request received")
 
